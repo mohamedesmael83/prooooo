@@ -48,8 +48,8 @@ async function bootstrap() {
   });
 
   const seedService = app.get(SeedService);
-  await seedService.init();
+await seedService.init();
 
-  await app.listen(process.env.PORT || 3001);
+await app.listen(process.env.PORT || 3001, '0.0.0.0');
 }
 bootstrap();
