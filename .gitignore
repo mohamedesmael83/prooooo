@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.idea/
+.vscode/
+.DS_Store
+novamart-full-project.zip
+DEPLOYMENT_GUIDE.md
+NovaMart_Conversation_Export.md

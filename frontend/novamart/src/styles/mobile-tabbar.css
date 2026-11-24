@@ -1,0 +1,96 @@
+/* Barra inferior solo móvil */
+.mtb-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  border-top: 1px solid #eef2f7;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+/* cada tab ocupa el mismo ancho */
+.mtb-tab,
+.mb-item,
+.mb-profile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mtb-tab .mtb-ico{font-size:18px; line-height:1;}
+.mtb-tab.is-active{ color:#111827; font-weight:700; }
+
+/* popup del profile */
+.mtb-menu{
+  position: fixed;
+  left: 50%;
+  bottom: calc(56px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background:#fff; border:1px solid #e5e7eb; border-radius:14px;
+  box-shadow: 0 12px 28px rgba(16,24,40,.16);
+  padding: 6px;
+  min-width: 220px;
+}
+.mtb-menu-item{
+  display:block; width:100%;
+  text-align:left;
+  padding:10px 12px; border-radius:10px;
+  background:transparent; border:none; cursor:pointer;
+  color:#111827; font-size:14px;
+}
+.mtb-menu-item:hover{ background:#f5f7fb; }
+.mtb-danger{ color:#b91c1c; }
+
+/* Ocultar la tabbar en pantallas grandes */
+@media (min-width: 768px){
+  .mtb-bar{ display:none; }
+}
+
+
+/* ocúltala en ≥768px */
+@media (min-width: 768px){
+  .mb-bar{ display: none; }
+}
+
+/* item básico */
+.mb-item{
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #6B7280;
+  font-size: 12px;
+}
+
+/* icono */
+.mb-ico{
+  width: 28px; height: 28px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: #F3F6FB;
+  border: 1px solid #E9EEF6;
+}
+.mb-ico svg{ width: 18px; height: 18px; }
+
+/* texto */
+.mb-txt{ line-height: 1; }
+
+/* estado activo (NavLink) */
+.mb-item.active .mb-ico{ background:#EAF0FF; border-color:#DDE7FF; color:#2E6FF2; }
+.mb-item.active .mb-txt{ color:#111827; font-weight:600; }
+
+/* -------- Perfil con menú -------- */
+.mb-profile{ position: relative; }
+.mb-profile-btn{
+  appearance: none; background: transparent; border: 0; padding: 0;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  color: #6B7280; font-size: 12px; cursor: pointer;
+}
+.mb-profile-btn .mb-ico{ background:#F3F6FB; }
