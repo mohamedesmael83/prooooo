@@ -18,6 +18,7 @@ import TrackOrder from "./pages/TrackOrder";
 import MobileTabbar from "./components/MovileTabBar";
 
 export default function App() {
+  console.log("CURRENT PATH:", window.location.pathname);
   return (
     // BrowserRouter envuelve toda la app para manejar rutas (URLs)
     <BrowserRouter>

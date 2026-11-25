@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE = import.meta.env.VITE_API_URL ?? "https://api.escuelajs.co/api/v1";
+const BASE = `${import.meta.env.VITE_API_URL || "https://prooooo.ethiodeploy.app"}/api/v1`;
 
 const api = axios.create({
   baseURL: BASE,
